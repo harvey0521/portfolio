@@ -1,6 +1,7 @@
 ---
 import ArrowRight from '@components/icons/ArrowRight.astro'
 import type { Skills } from '@type/index'
+const base = import.meta.env.BASE_URL.replace(/\/$/, "")
 
 interface Props extends Skills {}
 const { title, skills } = Astro.props
@@ -16,7 +17,7 @@ const { title, skills } = Astro.props
                 { skills.map(({ name, icon }) => (
                     <div class="flex items-center gap-2 opacity-70 hover:opacity-100 transition-all duration-500 ease-in-out hover:scale-110 cursor-default">
                         { icon && (
-                            <img src={`/skills/${icon}.svg`} alt={name} class="size-8 object-contain" />
+                            <img src={`${base}/skills/${icon}.svg`} alt={name} class="size-8 object-contain" />
                         )}
                         <span class="font-mono text-sm text-fg/80 whitespace-nowrap">
                             { name }
@@ -29,7 +30,7 @@ const { title, skills } = Astro.props
                 { skills.map(({ name, icon }) => (
                     <div class="flex items-center gap-2 opacity-70 hover:opacity-100 transition-all duration-500 ease-in-out hover:scale-110 cursor-default">
                         { icon && (
-                            <img src={`/skills/${icon}.svg`} alt={name} class="size-8 object-contain" />
+                            <img src={`${base}/skills/${icon}.svg`} alt={name} class="size-8 object-contain" />
                         )}
                         <span class="font-mono text-sm text-fg/80 whitespace-nowrap">
                             { name }

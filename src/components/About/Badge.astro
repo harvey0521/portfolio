@@ -1,3 +1,7 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, "")
+---
+
 <div
     id="badgeContainer"
     class="lg:w-full xl:w-auto text-center perspective-[1000px]"
@@ -25,7 +29,7 @@
             <div class="absolute inset-0 bg-linear-to-br from-avatar-start via-avatar-mid to-avatar-end"></div>
 
             <img
-                src="/images/profile.png"
+                src={`${base}/images/profile.png`}
                 alt="My Profile"
                 class="relative z-10 h-full w-auto object-contain"
             />
