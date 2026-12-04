@@ -1,0 +1,28 @@
+---
+import type { Certificate } from "@type/index";
+
+interface Props extends Certificate {}
+const { domain, title, issued, src } = Astro.props
+---
+
+<div class="group relative flex flex-col justify-between h-[13em] rounded-xl border border-fg/10 bg-fg/5 p-6 transition duration-300 hover:border-accent-solid/50 hover:bg-fg/10 hover:-translate-y-1">
+    <div class="absolute top-0 right-0 p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+        <div class="h-2 w-2 rounded-full bg-accent-solid"></div>
+    </div>
+
+    <div class="relative z-10">
+        <p class="font-mono text-xs uppercase tracking-wider text-accent/70 mb-2">
+            { domain }
+        </p>
+        <h2 class="text-xl font-bold font-mono text-fg/90 group-hover:text-accent-soft transition-colors duration-300 line-clamp-2">
+            { title }
+        </h2>
+    </div>
+
+    <!-- 發證單位 -->
+    <div class="relative z-10 border-t border-fg/10 pt-3">
+        <p class="font-mono text-xs tracking-wider text-fg/50">
+            Issued by: <span class="text-fg/70">{ issued }</span>
+        </p>
+    </div>
+</div>

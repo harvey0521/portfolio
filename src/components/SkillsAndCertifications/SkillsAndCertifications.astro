@@ -1,0 +1,67 @@
+---
+import Skills from './Skills/Skills.astro'
+import Certifications from './Certifications/Certifications.astro'
+---
+
+<section id="skills-certifications" class="flex min-h-screen overflow-hidden flex-col gap-6 justify-center px-4 py-24 md:px-16 lg:px-32">
+    <Skills />
+    <Certifications />
+</section>
+
+<script>
+    import { gsap, ScrollTrigger } from "@scripts/smooth-scroll";
+
+    const initAnimations = () => {
+        const certifications = document.querySelector<HTMLElement>("#certifications");
+        const cards = gsap.utils.toArray<HTMLElement>(".skills-card");
+
+        // 1. Skills 卡片：當「卡片自己」進入畫面下方 80% 時才觸發
+        if (cards.length > 0) {
+            cards.forEach((card, i) => {
+                const isEven = i % 2 === 0;
+                gsap.fromTo(
+                    card,
+                    { x: isEven ? -120 : 120, autoAlpha: 0 },
+                    {
+                        x: 0,
+                        autoAlpha: 1,
+                        duration: 1.1, // 拉長到 1.1 秒
+                        ease: "power3.out",
+                        clearProps: "transform",
+                        scrollTrigger: {
+                            trigger: card, // 改綁定卡片自己！不再被外層 Section 的 padding 偷跑
+                            start: "top 80%", // 卡片頂部進到視窗 80% 處才開始動
+                            toggleActions: "play none none none",
+                            fastScrollEnd: true, // 保留：只有狂刷頁面時才會快轉
+                        },
+                    }
+                );
+            });
+        }
+
+        // 2. Certifications 區塊：當「輪播圖自己」進入畫面下方 80% 時才獨立觸發
+        if (certifications) {
+            gsap.fromTo(
+                certifications,
+                { y: 80, autoAlpha: 0 }, // 拉開到 80px，上升感更明顯
+                {
+                    y: 0,
+                    autoAlpha: 1,
+                    duration: 1.1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: certifications, // 綁定輪播區塊自己
+                        start: "top 82%", // 輪播區進到視窗 82% 處才開始往上滑
+                        toggleActions: "play none none none",
+                        fastScrollEnd: true,
+                    },
+                }
+            );
+        }
+
+        ScrollTrigger.refresh();
+    };
+
+    initAnimations();
+    window.addEventListener("load", () => ScrollTrigger.refresh());
+</script>

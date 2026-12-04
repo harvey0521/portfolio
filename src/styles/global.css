@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/* 預設暗色模式 */
+:root {
+  /* --- 畫布與容器底色 (Canvas & Containers) --- */
+  --canvas: #020c1b;                         /* 頁面基準色（html 底色 / SVG 球體底） */
+  --canvas-start: #020c1b;                   /* 背景漸層起點 */
+  --canvas-mid: #010814;                     /* 背景漸層中段 */
+  --canvas-end: #000000;                     /* 背景漸層終點 */
+  --elevated: #0b0f17;                       /* 懸浮元件（狀態列 / Modal） */
+  --sunken: rgba(0, 0, 0, 0.40);             /* 內凹區塊（展開報告底色） */
+
+  /* --- 前景中性色（取代所有 text-* / border-* 灰白階層） --- */
+  --fg: #f8fafc;                             /* 搭配 /70、/45、/20、/10 控制深淺 */
+
+  /* --- 毛玻璃表面 (Glass Surfaces) --- */
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-hover: rgba(255, 255, 255, 0.10);
+
+  /* --- 品牌點綴色 (Accent) --- */
+  --accent: #34d399;                         /* 400 主要強調色（文字 / 線條 / 搭配 /10、/30） */
+  --accent-solid: #10b981;                   /* 500 高飽和實心色（按鈕底 / 指示條 / 呼吸燈） */
+  --accent-soft: #6ee7b7;                    /* 柔和亮色（Hover 提亮 / 次要星點） */
+  --on-accent: #000000;                      /* 壓在 accent-solid 上的高對比色 */
+
+  /* --- 在線狀態色（取代原本 5 個 --status-online-*） --- */
+  --online: #22c55e;
+
+  /* --- 頭像背板光暈與漸層 --- */
+  --avatar-glow: rgba(59, 130, 246, 0.20);
+  --avatar-start: #3b82f6;
+  --avatar-mid: #123b70;
+  --avatar-end: #020c1b;
+
+  /* --- 陰影 (Shadows) --- */
+  --card-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.6),
+    0 0 0 1px color-mix(in oklab, var(--fg) 10%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --float-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+
+  --orb-stop-0: var(--accent-solid);
+  --orb-opacity-0: 0.22;
+  --orb-stop-55: var(--canvas);
+  --orb-stop-100: var(--canvas-end);
+}
+
+/* 亮色模式：Warm Ivory + #020c1b 深海藍墨 */
+:root[data-theme="light"] {
+  --canvas: #f3eee8;
+  --canvas-start: #f7f4ef;
+  --canvas-mid: #f3eee8;
+  --canvas-end: #ebe4db;
+  --elevated: rgba(250, 248, 243, 0.88);
+  --sunken: rgba(2, 12, 27, 0.04);
+
+  --fg: #020c1b;
+
+  --surface: rgba(255, 255, 255, 0.62);
+  --surface-hover: rgba(255, 255, 255, 0.90);
+
+  --accent: #124170;
+  --accent-solid: #0c3156;
+  --accent-soft: #1e5aa8;
+  --on-accent: #f8fafc;
+
+  --online: #059669;
+
+  --avatar-glow: rgba(18, 65, 112, 0.14);
+  --avatar-start: #faf8f5;
+  --avatar-mid: #dce5ef;
+  --avatar-end: #b4c6db;
+
+  --card-shadow:
+    0 20px 40px -12px rgba(2, 12, 27, 0.12),
+    0 4px 12px -2px rgba(2, 12, 27, 0.05),
+    0 0 0 1px color-mix(in oklab, var(--fg) 10%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --float-shadow: 0 12px 24px rgba(2, 12, 27, 0.14);
+
+  --orb-stop-0: #ffffff;
+  --orb-opacity-0: 0.95;
+  --orb-stop-55: #c5d6e8;
+  --orb-stop-100: #86a3c4;
+}
+
+/* 註冊給 Tailwind v4 */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-canvas-start: var(--canvas-start);
+  --color-canvas-mid: var(--canvas-mid);
+  --color-canvas-end: var(--canvas-end);
+  --color-elevated: var(--elevated);
+  --color-sunken: var(--sunken);
+
+  --color-fg: var(--fg);
+
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+
+  --color-accent: var(--accent);
+  --color-accent-solid: var(--accent-solid);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+
+  --color-online: var(--online);
+
+  --color-avatar-glow: var(--avatar-glow);
+  --color-avatar-start: var(--avatar-start);
+  --color-avatar-mid: var(--avatar-mid);
+  --color-avatar-end: var(--avatar-end);
+
+  --shadow-card: var(--card-shadow);
+  --shadow-float: var(--float-shadow);
+}
+
+/* 依當前主題切換太陽 / 月亮圖示顯示 */
+:root[data-theme="light"] .theme-icon-sun {
+  display: none;
+}
+
+:root:not([data-theme="light"]) .theme-icon-moon {
+  display: none;
+}
+
+html {
+  background-color: var(--canvas);
+}
+
+html,
+body {
+  overflow-x: clip;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes icon-spin-in {
+  from {
+    opacity: 0;
+    transform: rotate(-45deg) scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.theme-icon-sun,
+.theme-icon-moon {
+  animation: icon-spin-in 0.35s ease-in-out;
+}

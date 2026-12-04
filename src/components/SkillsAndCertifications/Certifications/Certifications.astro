@@ -1,0 +1,32 @@
+---
+import CertificationCard from '@components/SkillsAndCertifications/Certifications/CertificationCard.astro'
+import { certificates } from '@data/portfolio'
+---
+
+<div id="certifications" class="w-full mt-12 flex flex-col items-center overflow-hidden">
+    <!-- 左右控制按鈕 -->
+    <div class="flex w-full max-w-7xl items-center justify-end px-4 mb-6 z-20 relative">
+        <div class="flex gap-3">
+            <button id="cert-prev" class="flex h-10 w-10 items-center justify-center cursor-pointer rounded-full border border-accent-solid/30 bg-fg/5 text-accent transition hover:bg-accent-solid/20 active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button id="cert-next" class="flex h-10 w-10 items-center justify-center cursor-pointer rounded-full border border-accent-solid/30 bg-fg/5 text-accent transition hover:bg-accent-solid/20 active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- 輪播軌道 使用絕對定位，必須固定高度 -->
+    <div class="relative w-full max-w-7xl h-[16em] mx-auto perspective-1000" id="cert-track">
+        { certificates.map((certificate, index) => (
+            // <!-- 每張卡片都絕對定位在正中央 (top-1/2 left-1/2) -->
+            <div class="cert-slide absolute top-1/2 left-1/2 w-[80vw] sm:w-[320px] md:w-95 cursor-pointer will-change-transform" data-index={index}>
+                <div class="pointer-events-none">
+                    <CertificationCard {...certificate} />
+                </div>
+            </div>
+        )) }
+    </div>
+</div>
+
+<script>import "@components/SkillsAndCertifications/Certifications/Certifications"</script>

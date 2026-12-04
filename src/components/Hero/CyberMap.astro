@@ -1,0 +1,117 @@
+---
+import type { NavNode, SubNode } from "@type/index"
+
+const CENTER = { x: 250, y: 250, gr: 25 }
+
+const GYRO = { RX: 45, RY: 18 }
+
+const RANDOMOFFSETS = [10, 20, 30, -10, -20, -30]
+
+const backArc = `M ${CENTER.x - GYRO.RX} ${CENTER.y} A ${GYRO.RX} ${GYRO.RY} 0 0 1 ${CENTER.x + GYRO.RX} ${CENTER.y}`
+
+const frontArc = `M ${CENTER.x + GYRO.RX} ${CENTER.y} A ${GYRO.RX} ${GYRO.RY} 0 0 1 ${CENTER.x - GYRO.RX} ${CENTER.y}`
+
+const gyroTilt = `rotate(-35 ${CENTER.x} ${CENTER.y})`
+
+const navNodes: NavNode[] = [
+  { id: "about",      label: "ABOUT",      href: "#about",                x: 100, y: 200, textOffsetY: -45, textAnchor: "end" },
+  { id: "skills",     label: "SKILLS",     href: "#skills-certifications", x: 80,  y: 400, textOffsetY: 50,  textAnchor: "end" },
+  { id: "experience", label: "EXPERIENCE", href: "#experience",           x: 350, y: 420, textOffsetY: 50,  textAnchor: "start" },
+  { id: "contact",    label: "CONTACT",    href: "#contact",              x: 425, y: 150, textOffsetY: -45, textAnchor: "start" },
+]
+
+const subNodes: SubNode[] = [
+  { x: 35,  y: 300 },
+  { x: 180, y: 460 },
+  { x: 450, y: 300 },
+  { x: 239, y: 100 },
+];
+---
+
+
+<div id="CyberMap">
+    <svg viewBox="0 0 500 500" class="w-auto overflow-visible select-none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <!-- 科技綠霓虹發光濾鏡 -->
+            <filter id="emeraldGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                </feMerge>
+            </filter>
+
+            <!-- 深色立體漸層 -->
+            <radialGradient id="cyberEmeraldBg" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" style="stop-color: var(--orb-stop-0, #10b981); stop-opacity: var(--orb-opacity-0, 0.22);" />
+                <stop offset="55%" style="stop-color: var(--orb-stop-55, #020c1b);" />
+                <stop offset="100%" style="stop-color: var(--orb-stop-100, #000000);" />
+            </radialGradient>
+        </defs>
+
+        <g fill="none" class="stroke-fg/20" stroke-width="1">
+            <polygon class="inner-polygon" opacity="0"/>
+            <polygon class="outer-polygon" stroke-dasharray="6 4" opacity="0"/>
+            {
+                navNodes.map((_, index) => (
+                    <line class="radial-line" data-index={index} x1={CENTER.x} y1={CENTER.y} x2={CENTER.x} y2={CENTER.y} />
+                ))
+            }
+        </g>
+        <!-- 小綠點 -->
+        <g fill="var(--accent-soft, #6ee7b7)" filter="url(#emeraldGlow)">
+            {
+                subNodes.map((dot, index) => (
+                    <circle class="sub-node" opacity="0" data-index={index} data-base-x={dot.x} data-base-y={dot.y} cx={CENTER.x} cy={CENTER.y} r="4" />
+                ))
+            }
+        </g>
+        <!-- 中心球 -->
+        <g id="coreGlobe" opacity="0.15">
+            <g class="gyro-outer">
+                <g class="gyro-inner" transform={gyroTilt}>
+                    <path class="gyro-dash" d={backArc} fill="none" stroke="var(--accent, #34d399)" stroke-width="1"  stroke-dasharray="6 4"/>
+                    <circle class="gyro-dot-back" cx={CENTER.x + GYRO.RX} cy={CENTER.y} r="2" fill="var(--fg, #f8fafc)" filter="url(#emeraldGlow)" />
+                </g>
+            </g>
+            <circle cx={CENTER.x} cy={CENTER.y} r={CENTER.gr} fill="url(#cyberEmeraldBg)" stroke="var(--accent, #34d399)" stroke-width="1.5" filter="url(#emeraldGlow)"/>        
+            <g fill="none" stroke="var(--accent, #34d399)" stroke-width="0.9" opacity="0.45">
+                <line x1={CENTER.x}  y1={CENTER.y - CENTER.gr} x2={CENTER.x}  y2={CENTER.y + CENTER.gr}/>
+                <ellipse cx={CENTER.x} cy={CENTER.y} rx="13" ry={CENTER.gr}/>
+                <ellipse cx={CENTER.x} cy={CENTER.y} rx="26" ry={CENTER.gr}/>
+                <line x1={CENTER.x - CENTER.gr} y1={CENTER.y} x2={CENTER.x + CENTER.gr} y2={CENTER.x} />
+                <ellipse cx={CENTER.x} cy={CENTER.y} rx={CENTER.gr} ry="13"/>
+                <ellipse cx={CENTER.x} cy={CENTER.y} rx={CENTER.gr} ry="26"/>
+            </g>
+            <g class="gyro-outer">
+                <g class="gyro-inner" transform={gyroTilt}>
+                    <path class="gyro-dash" d={frontArc} fill="none" stroke="var(--accent, #34d399)" stroke-width="1"  stroke-dasharray="6 4"/>
+                    <circle class="gyro-dot-front" cx={CENTER.x + GYRO.RX} cy={CENTER.y} r="2" fill="var(--fg, #f8fafc)" filter="url(#emeraldGlow)" />
+                </g>
+            </g>
+        </g>
+        <!-- 錨點 -->
+         {
+            navNodes.map((node, index) => (
+                <a href={node.href} class="nav-node cursor-pointer opacity-0" data-index={index} data-base-x={node.x} data-base-y={node.y} >
+                    <g class="node-rings">
+                        <circle cx="0" cy="0" r="30" fill="transparent" pointer-events="all" />
+                        <circle class="node-core" cx="0" cy="0" r="10" fill="url(#cyberEmeraldBg)"/>
+                        <circle class="node-mid-ring stroke-fg/20" cx="0" cy="0" r="20" fill="none" stroke-width="1"/>
+                        <circle cx="20" cy="0" r="1.5" fill="var(--fg, #f8fafc)" filter="url(#emeraldGlow)">
+                            <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur={`${8 + index * 2}s`} repeatCount="indefinite"/>
+                        </circle>
+                        <circle class="node-outer-ring" cx="0" cy="0" r="30" fill="none" stroke="var(--accent, #34d399)" stroke-dasharray="6 4">
+                            <animate attributeName="stroke-dashoffset" from="0" to={RANDOMOFFSETS[Math.floor(Math.random() * RANDOMOFFSETS.length)]} dur={`${(2 + Math.random() * 4).toFixed(2)}s`} repeatCount="indefinite"/>
+                        </circle>
+                    </g>
+                    <text class="node-label" x="0" y={node.textOffsetY} text-anchor={node.textAnchor} fill="var(--fg, #f8fafc)" font-family="monospace">
+                        {node.label}
+                    </text>
+                </a>
+            ))
+         }
+    </svg>
+</div>
+
+<script>import "@components/Hero/CyberMap"</script>

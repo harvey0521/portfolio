@@ -1,0 +1,17 @@
+---
+import Badge from '@components/About/Badge.astro';
+import { about } from "@data/portfolio"
+---
+
+<section id="about" class="flex flex-col justify-center min-h-screen py-24 px-4 md:px-5 lg:px-32">
+  <div class="mx-auto max-w-6xl flex w-full flex-col items-center justify-center gap-8 xl:flex-row xl:gap-25 md:text-left">
+    <Badge />
+    <div id="bioSection" class="mt-8 space-y-6 leading-relaxed text-lg text-fg/70 md:text-2xl md:mt-0">
+      {
+        about.map(content => <p>{content}</p>)
+      }
+    </div>
+  </div>
+</section>
+
+<script>import "@components/About/About"</script>

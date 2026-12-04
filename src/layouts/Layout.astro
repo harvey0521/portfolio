@@ -1,23 +1,26 @@
+---
+import "@styles/global.css"
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>Harvey — Software Developer</title>
+		<script is:inline>
+			if (localStorage.getItem("portfolio-theme") === "light") {
+				document.documentElement.setAttribute("data-theme", "light")
+			}
+		</script>
 	</head>
-	<body>
+	<body class="min-h-screen bg-linear-to-b from-canvas-start via-canvas-mid to-canvas-end bg-fixed text-fg selection:bg-accent-solid/80 selection:text-on-accent">
 		<slot />
 	</body>
 </html>
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+<script>
+	import "@scripts/smooth-scroll"
+	import "@scripts/anchor-navigation"
+</script>

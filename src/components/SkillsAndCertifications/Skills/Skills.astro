@@ -1,0 +1,10 @@
+---
+import SkillsCard from '@components/SkillsAndCertifications/Skills/SkillsCard.astro'
+import { skills } from '@data/portfolio'
+---
+
+<div class="grid grid-cols-1 gap-6 md:grid-cols-1 lg:grid-cols-2">
+    { skills.map(skill => <SkillsCard { ...skill } />) }
+</div>
+
+<script>import "@components/SkillsAndCertifications/Skills/Skills";</script>

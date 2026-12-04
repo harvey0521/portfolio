@@ -1,0 +1,41 @@
+---
+import CyberMap from "@components/Hero/CyberMap.astro"
+---
+
+<section id="hero" class="hidden xl:flex min-h-screen items-center px-4 py-24 md:px-8 lg:px-32">
+    <div class="flex w-full flex-col items-center gap-[30%] px-[5%] text-center md:flex-row md:justify-center md:text-left">
+        <div class="shrink-0">
+            <p class="mb-4 text-sm tracking-[0.3em] text-fg/45 font-mono">
+                HELLO, I'M
+            </p>
+
+            <h1 class="text-7xl font-bold tracking-tight text-fg">
+                郭律
+            </h1>
+
+            <p class="mt-4 text-2xl text-secondary">
+                SOFTWARE DEVELOPER
+            </p>
+
+            <p class="mt-6 max-w-lg rounded-r bg-surface border-l-2 border-accent p-3 font-mono text-sm text-fg/70">
+                > Automation · Web Development <span class="animate-pulse">_</span>
+            </p>
+
+            <div class="mt-10 gap-4 flex lg:hidden">
+                <a href="#experience"
+                    class="rounded-full border border-strong px-6 py-3 text-sm text-fg transition hover:bg-primary hover:text-on-accent font-mono">
+                    View Experience
+                </a>
+
+                <a href="#contact"
+                    class="rounded-full px-6 py-3 text-sm text-fg/20 transition hover:text-fg">
+                    Contact →
+                </a>
+            </div>
+        </div> 
+
+        <div class="hidden lg:block w-1/2 max-w-[40%]">
+             <CyberMap />
+        </div>
+    </div>
+</section>

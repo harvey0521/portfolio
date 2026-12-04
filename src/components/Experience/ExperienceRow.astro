@@ -1,0 +1,66 @@
+---
+import type { Experience } from "@type/index";
+import ArrowRight from '@components/icons/ArrowRight.astro'
+import ExperienceDetail from '@components/Experience/ExperienceDetail.astro'
+
+interface Props extends Experience{}
+const { 
+    type, 
+    status: { color, text }, 
+    title, 
+    description, 
+    technologies, 
+    detail,
+    link,
+    butttonText,
+    closeButtonText = "CLOSE"
+    } = Astro.props
+---
+
+<div class="experience-card sticky origin-top transition-[top] duration-1000 ease-in-out hover:bg-fg/2">
+    <div class="group relative flex flex-col justify-between gap-6 py-8 transition-colors md:flex-row md:items-center md:px-6">
+        <div class="absolute bottom-0 left-0 top-0 w-1 scale-y-0 bg-accent-solid transition-transform duration-300 group-hover:scale-y-100"></div>
+        <div class="flex-1 space-y-4">
+            <div class="flex items-center gap-4 font-mono text-xs md:text-base">
+                <span class="text-accent">[ Type: { type } ]</span>
+                <div class="inline-flex items-center gap-2 border-none font-mono text-xs md:text-base text-fg/40">
+                    <span class="relative flex h-2 w-2">
+                        <span class={ `absolute inset-0 rounded-full ${ color } animate-ping opacity-75` } ></span>
+                        <span class={ `relative h-2 w-2 rounded-full ${ color }` }></span>
+                    </span>
+                    { text }
+                </div>
+            </div>
+            
+            <div>
+                <h3 class="text-2xl md:text-3xl font-bold text-fg tracking-tight transition-colors duration-500 group-hover:text-accent">
+                    { title }
+                </h3>
+                <p class="mt-2 max-w-2xl text-sm md:text-base leading-relaxed text-fg/60">
+                    { description }
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                { technologies.map(item => (<span class="rounded bg-fg/5 px-2 py-1 font-mono text-xs text-fg/50 border border-fg/10">{ item }</span>)) }
+            </div>
+        </div>
+        <!-- 動作按鈕-->
+        <div class="shrink-0">
+            <button 
+                onclick={link ? `window.open('${link}', '_blank')` : undefined}
+                class:list={[
+                    "flex items-center gap-2", "border", "px-4 py-2", "font-mono text-sm", "transition-all duration-500",
+                    detail ? "experience-trigger border-fg/20 bg-fg/5 text-fg/70 hover:border-accent-solid hover:bg-accent-solid hover:text-canvas-end" 
+                    : "border-accent-solid/30 bg-accent-solid/10 text-accent hover:bg-accent-solid hover:text-canvas-end",
+                ]}
+                data-open-text={butttonText}
+                data-close-text={closeButtonText}>
+                <ArrowRight class:list={["arrow", "size-4", "transition-transform duration-300"]} />
+                <span class="button-text">
+                    { butttonText }
+                </span>
+            </button>
+        </div>
+    </div>
+    { detail && <ExperienceDetail detail={detail}/> }
+</div>

@@ -1,0 +1,73 @@
+<div
+    id="badgeContainer"
+    class="lg:w-full xl:w-auto text-center perspective-[1000px]"
+>
+    <div
+        id="badgeCard"
+        class="flex flex-col items-center justify-center gap-[20%]
+        overflow-hidden rounded-3xl bg-transparent p-6 text-fg backdrop-blur-md
+        transform-3d transition-[transform,box-shadow] duration-150 ease-out
+        lg:flex-row"
+    >   
+        <!-- 大頭照 -->
+        <div
+            id="avatarCard" 
+            class="relative mb-5 lg:mb-0 size-[20vh] lg:w-[clamp(12rem,12vw,20rem)] lg:h-[clamp(15rem,15vw,25rem)] grid place-items-center overflow-hidden rounded-2xl border-2 border-fg/15 bg-elevated shadow-float translate-z-8.75"
+        >   
+            <!-- 反光層 -->
+            <div
+                id="badgeGlare"
+                class="badge-glare pointer-events-none absolute inset-0 z-10 rounded-2xl opacity-0 mix-blend-overlay transition-opacity duration-300"
+            ></div>
+
+            <div class="absolute inset-0 bg-avatar-glow blur-3xl"></div>
+
+            <div class="absolute inset-0 bg-linear-to-br from-avatar-start via-avatar-mid to-avatar-end"></div>
+
+            <img
+                src="/images/profile.png"
+                alt="My Profile"
+                class="relative z-10 h-full w-auto object-contain"
+            />
+        </div>
+
+        <div class="block xl:hidden">
+            <!-- 個人資訊 -->
+            <div class="mb-5 text-center translate-z-7.5">
+                <h2 class="mb-1 text-[26px] font-bold tracking-[0.5px] lg:text-[48px]">
+                    郭律
+                </h2>
+    
+                <p class="mb-3 text-[13px] font-semibold tracking-[0.5px] text-accent">
+                    SOFTWARE DEVELOPER
+                </p>
+    
+                <div
+                    class="inline-flex items-center gap-1.5 rounded-full border border-online/25 bg-online/10 px-2.5 py-1 text-[11px] font-medium text-online"
+                >
+                    <span class="size-1.5 rounded-full bg-online shadow-[0_0_6px_var(--online)]"></span>
+                    AVAILABLE FOR WORK
+                </div>
+            </div>
+    
+            <!-- 底部按鈕 -->
+            <div class="flex flex-row items-center gap-3 font-mono text-center translate-z-6.25">
+                <a
+                    href="#experience"
+                    class="rounded-full border border-fg/20 px-6 py-3 text-xs text-fg transition hover:bg-fg hover:text-canvas"
+                >
+                    View Experience
+                </a>
+    
+                <a
+                    href="#contact"
+                    class="rounded-full px-6 py-3 text-xs text-fg/50 transition hover:text-fg"
+                >
+                    Contact →
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>import "@components/About/Badge"</script>
