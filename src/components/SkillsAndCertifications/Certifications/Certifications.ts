@@ -1,15 +1,24 @@
-import { gsap } from "@scripts/smooth-scroll"
+import { gsap, ScrollTrigger } from "@scripts/smooth-scroll"
+
+const SLIDEDURATION: number = 5
+const IDLEDURATION: number = 5
+let idleTimer: ReturnType<typeof setTimeout> | undefined
+let progressTween: gsap.core.Tween | undefined
 
 window.addEventListener("load", () => {
-    const track = document.querySelector("#cert-track") as HTMLDivElement
-    const slides = gsap.utils.toArray(".cert-slide") as HTMLElement[]
-    const prevBtn = document.getElementById("cert-prev") as HTMLButtonElement
-    const nextBtn = document.getElementById("cert-next") as HTMLButtonElement
+    const section = document.querySelector<HTMLDivElement>("#certifications")
+    const track = document.querySelector<HTMLDivElement>("#cert-track")
+    const slides = document.querySelectorAll<HTMLElement>(".cert-slide")
+    const prevBtn = document.querySelector<HTMLButtonElement>("#cert-prev")
+    const nextBtn = document.querySelector<HTMLButtonElement>("#cert-next")
+    const indicators = document.querySelector<HTMLDivElement>("#cert-indicators")
+    const progressDot = document.querySelectorAll<HTMLElement>(".cert-progress-dot")
+    const progressThumbs = document.querySelectorAll<HTMLElement>(".cert-progress-thumb")
 
     if (slides.length === 0) return
 
     let currentIndex = 0
-    const totalSlides = slides.length
+    const totalSlides = slides.length 
 
     // 計算相對距離
     const getLoopDelta = (index: number): number => {
@@ -24,8 +33,71 @@ window.addEventListener("load", () => {
     // 所有卡片的中心點對齊軌道中心
     gsap.set(slides, { xPercent: -50, yPercent: -50, transformOrigin: "center center" })
 
+    if(progressThumbs){
+        gsap.set(progressThumbs, { width: "100%", scaleX: 0, transformOrigin: "left center" })
+    }
+    
+    const resetProgress = () => {
+        gsap.set(progressThumbs, {
+            scaleX: 0,
+            transformOrigin: "left center",
+        })
+    }
+
+    const stopAutoplay = () => {
+        clearTimeout(idleTimer)
+        progressTween?.kill()
+        resetProgress()
+    }
+
+    const resetIdleTimer = () => {
+        stopAutoplay()
+        idleTimer = setTimeout(() => {
+            updateProgress();
+        }, IDLEDURATION * 1000)
+    }
+
+    const updateProgress = () => {
+        resetProgress()
+        const activeThumb = progressThumbs[currentIndex]
+        if(progressThumbs) {
+            progressTween = gsap.to(activeThumb, {
+                scaleX: 1,
+                duration: SLIDEDURATION,
+                ease: "none",
+                onComplete() {
+                    currentIndex = (currentIndex + 1) % totalSlides
+                    updateCarousel()
+                    updateProgress()
+                }
+            })
+        }
+    }
+    
+    const updateIndicators = () => {
+        progressDot.forEach((dot, i) => {
+            const progressTrack = dot.querySelector<HTMLElement>(".cert-progress-track")
+            const progressThumb = dot.querySelector<HTMLElement>(".cert-progress-thumb")
+            const isActive = i === currentIndex
+            dot.classList.toggle("w-7", isActive)
+            dot.classList.toggle("w-4", !isActive)
+            progressTrack?.classList.toggle("w-7", isActive)
+            progressTrack?.classList.toggle("w-2", !isActive)
+            progressThumb?.classList.toggle("bg-accent", isActive)
+        })
+
+        const activeDot = progressDot[currentIndex]
+        if (indicators && activeDot) {
+            indicators.scrollTo({
+                left: activeDot.offsetLeft - indicators.clientWidth / 2 + activeDot.offsetWidth / 2,
+                behavior: "smooth",
+            })
+        }
+    }
+
     // 計算每張卡片相對 currentIndex 的位置
     const updateCarousel = () => {
+        const isMobile = window.innerWidth < 640
         slides.forEach((slide, i) => {
             // 計算相對距離
             const delta = getLoopDelta(i)
@@ -43,7 +115,7 @@ window.addEventListener("load", () => {
                 opacity = 1
             } else if (Math.abs(delta) === 1) {
                 // 左右緊鄰的第一張卡片
-                xOffset = delta * 110 // 錯開 110% 寬度
+                xOffset = delta * (isMobile ? 100 : 110)// 錯開 110% 寬度
                 scale = 0.85
                 opacity = 0.5
             } else if (Math.abs(delta) === 2) {
@@ -70,18 +142,21 @@ window.addEventListener("load", () => {
                 pointerEvents: Math.abs(delta) <= 1 ? "auto" : "none"
             })
         })
+        updateIndicators()
     }
     updateCarousel()
 
     // 按鈕點擊
-    prevBtn.addEventListener("click", () => {
+    prevBtn?.addEventListener("click", () => {
         currentIndex = (currentIndex - 1 + totalSlides) % totalSlides
         updateCarousel()
+        resetIdleTimer()
     })
 
-    nextBtn.addEventListener("click", () => {
+    nextBtn?.addEventListener("click", () => {
         currentIndex = (currentIndex + 1) % totalSlides
         updateCarousel()
+        resetIdleTimer()
     })
 
     // 綁定卡片點擊事件：點擊左右側卡片時自動將其切換到中央
@@ -96,6 +171,7 @@ window.addEventListener("load", () => {
                 currentIndex = (currentIndex + Math.sign(delta) + totalSlides) % totalSlides
                 updateCarousel()
             }
+            resetIdleTimer()
         })
     })
 
@@ -107,10 +183,12 @@ window.addEventListener("load", () => {
             // 手指往左滑 下一張  數值為負
             currentIndex = (currentIndex + 1) % totalSlides
             updateCarousel()
+            resetIdleTimer()
         } else if (swipeDistance > SWIPE_THRESHOLD) {
             // 手指往右滑 上一張 數值為正
             currentIndex = (currentIndex - 1 + totalSlides) % totalSlides
             updateCarousel()
+            resetIdleTimer()
         }
     }
 
@@ -119,13 +197,34 @@ window.addEventListener("load", () => {
     const SWIPE_THRESHOLD = 50 // 防誤觸滑動超過 50px 才判定為有效切換
 
     // 手指觸碰
-    track.addEventListener("touchstart", (e) => {
+    track?.addEventListener("touchstart", (e) => {
         touchStartX = e.changedTouches[0].screenX
+        resetIdleTimer()
     }, { passive: true }) // 不會阻擋滾動
 
     // 手指離開螢幕的瞬間
-    track.addEventListener("touchend", (e) => {
+    track?.addEventListener("touchend", (e) => {
         touchEndX = e.changedTouches[0].screenX
         handleSwipe()
+        resetIdleTimer()
     })
+
+    //進度點
+    progressDot.forEach((dot, i) => {
+        dot.addEventListener("click", () => {
+            if (i === currentIndex) return
+            currentIndex = i
+            updateCarousel()
+            resetIdleTimer()
+        })
+    })
+    //進入該區塊再開始計時
+    if(section){
+        ScrollTrigger.create({
+            trigger: section,
+            start: "top 80%",
+            end: "bottom 20%",
+            onToggle: self => self.isActive ? resetIdleTimer() : stopAutoplay(),
+        })
+    }
 })

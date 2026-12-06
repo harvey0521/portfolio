@@ -4,7 +4,7 @@ const initContact = (): void => {
     if(!contactSection) return
     const title = contactSection.querySelector<HTMLHeadingElement>("h2")
     const paragraphs = contactSection.querySelectorAll<HTMLParagraphElement>("p")
-    const links = contactSection.querySelectorAll<HTMLAnchorElement>(".contact-link")
+    const links = contactSection.querySelectorAll<HTMLElement>(".contact-link")
     const copyBtn = document.querySelectorAll<HTMLButtonElement>(".copy-btn")
     
     gsap.getById('contact')?.kill()
@@ -12,7 +12,7 @@ const initContact = (): void => {
     gsap.set([title, paragraphs, links], {
         yPercent: 100,
         scale: 0,
-        transformOrigin: "center center"
+        transformOrigin: "left center"
     })
 
     const contactTl = gsap.timeline({
