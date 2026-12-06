@@ -15,9 +15,9 @@ import { certificates } from '@data/portfolio'
         )) }
     </div>
 
-    <div class="flex items-center justify-center w-full max-w-4xl gap-2 sm:gap-[30vw]">
+    <div class="flex items-center justify-center w-full max-w-5xl gap-2 sm:gap-[30vw]">
         <!-- 進度點 -->
-        <div id="cert-indicators" class="flex items-center max-w-[60vw] gap-2 sm:opacity-0 sm:invisible group-hover/certifications:opacity-100 group-hover/certifications:visible transition-[opacity,visibility] duration-300 ease-in-out overflow-hidden">
+        <div id="cert-indicators" class="flex items-center max-w-[55vw] sm:max-w-md gap-2 sm:opacity-0 sm:invisible group-hover/certifications:opacity-100 group-hover/certifications:visible transition-[opacity,visibility] duration-300 ease-in-out overflow-hidden">
             {
                 certificates.map((certificate, index) => (
                     <div data-index={index} class="cert-progress-dot group/progress-dot shrink-0 h-4 w-4 cursor-pointer">
