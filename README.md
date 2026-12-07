@@ -10,7 +10,7 @@
 
 ---
 
-## ✨ 核心特色 (Features)
+## ✨ 設計與功能
 
 - **雙主題切換**：提供深色與淺色主題，支援主題記憶與平滑切換效果。
 - **動態互動效果**：使用 GSAP 與 Lenis 打造滾動動畫、文字效果及頁面互動。
@@ -20,7 +20,7 @@
 
 ---
 
-## 🛠️ 技術棧 (Tech Stack)
+## 🛠️ 技術棧
 
 - **Core Framework:** Astro, TypeScript (Strict Mode)
 - **Styling:** Tailwind CSS, CSS Custom Properties
@@ -29,7 +29,7 @@
 
 ---
 
-## 📂 專案結構 (Project Structure)
+## 📂 專案結構
 
 ```text
 ├── .github/
