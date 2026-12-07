@@ -22,10 +22,10 @@
 
 ## 🛠️ 技術棧
 
-- **Core Framework:** Astro, TypeScript (Strict Mode)
-- **Styling:** Tailwind CSS, CSS Custom Properties
-- **Animation & Scroll:** GSAP (ScrollTrigger, SplitText, ScrambleText), Lenis
-- **Deployment:** GitHub Actions, GitHub Pages
+- **框架:** Astro, TypeScript (Strict Mode)
+- **樣式:** Tailwind CSS, CSS Custom Properties
+- **動畫與滾動:** GSAP (ScrollTrigger, SplitText, ScrambleText), Lenis
+- **部署:** GitHub Actions, GitHub Pages
 
 ---
 
